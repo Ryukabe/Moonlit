@@ -1,0 +1,14 @@
+/* Moonlit v0.1.0 - Ryukabe
+   MIT License. https://github.com/Ryukabe/Moonlit */
+/* @settings
+name: Moonlit
+id: ml
+settings:
+    -
+        id: ml-shortcuts
+        title: Show shortcuts instead of the moon
+        description: Replaces the glowing moon on the empty view with Obsidian's normal shortcuts (New note, Go to file, etc.).
+        type: class-toggle
+        default: false
+*/
+

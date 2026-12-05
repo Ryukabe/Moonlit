@@ -1,0 +1,15 @@
+{
+  "name": "obsidian-moonlit",
+  "version": "0.1.0",
+  "description": "A dark Obsidian theme with a softly glowing moon.",
+  "private": true,
+  "license": "MIT",
+  "author": "Ryukabe",
+  "scripts": {
+    "dev": "node build.js --watch",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}
