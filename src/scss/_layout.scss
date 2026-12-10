@@ -1,0 +1,41 @@
+// Surface layout: which colour the note area (main) and the sidebars (side) use,
+// plus the pane dividers. Layouts are picked with the Style Settings plugin.
+// Without the plugin, Moonlit uses the default layout ("One colour (black)").
+
+// Light mode (temporary palette): note area on the base colour, sidebars slightly deeper.
+body.theme-light {
+  --ml-main-bg: var(--ml-bg);
+  --ml-side-bg: var(--ml-sub-bg);
+}
+
+// Dark mode default - "One colour (black)": sidebar and note area are both the darkest colour.
+body.theme-dark {
+  --ml-main-bg: var(--ml-bg);
+  --ml-side-bg: var(--ml-bg);
+
+  // "Deep sidebar": lighter note area, deeper sidebar.
+  &.ml-layout-deep {
+    --ml-main-bg: var(--ml-sub-bg);
+    --ml-side-bg: var(--ml-bg);
+  }
+
+  // "One colour (slate)": sidebar and note area are both the slate colour.
+  &.ml-layout-slate {
+    --ml-main-bg: var(--ml-sub-bg);
+    --ml-side-bg: var(--ml-sub-bg);
+  }
+}
+
+// Pane dividers: hidden by default, shown with the "Show borders" toggle.
+// Pane resize handles still highlight on hover.
+body.theme-dark,
+body.theme-light {
+  --divider-color: transparent;
+  --tab-outline-color: transparent;
+}
+
+body.theme-dark.ml-show-borders,
+body.theme-light.ml-show-borders {
+  --divider-color: var(--ml-border);
+  --tab-outline-color: var(--ml-border);
+}

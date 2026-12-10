@@ -1,0 +1,237 @@
+// Note content: headings, links, tags, quotes, code, callouts, tables, rules, images.
+// Everything reads from the --ml-* palette, so it follows the active palette and mode.
+// Design idea: "smooth". Soft corners, gentle fades and short transitions, no hard edges.
+
+body.theme-dark,
+body.theme-light {
+  // Softer type rendering and a little more air between lines
+  text-rendering: optimizeLegibility;
+  --line-height-normal: 1.65;
+
+  // Headings: moonlight for the first two, then softer steps down. Slightly lighter
+  // weights than Obsidian's defaults so the page feels calm.
+  // (colour, size and weight of every level can be changed in Style Settings > Headings)
+  --h1-color: var(--ml-h1-color, var(--ml-accent));
+  --h2-color: var(--ml-h2-color, var(--ml-accent));
+  --h3-color: var(--ml-h3-color, var(--ml-fg));
+  --h4-color: var(--ml-h4-color, var(--ml-fg));
+  --h5-color: var(--ml-h5-color, var(--ml-fg-muted));
+  --h6-color: var(--ml-h6-color, var(--ml-fg-muted));
+  --h1-size: var(--ml-h1-size, 2em);
+  --h2-size: var(--ml-h2-size, 1.6em);
+  --h3-size: var(--ml-h3-size, 1.37em);
+  --h4-size: var(--ml-h4-size, 1.25em);
+  --h5-size: var(--ml-h5-size, 1.12em);
+  --h6-size: var(--ml-h6-size, 1.12em);
+  --h1-weight: var(--ml-h1-weight, 650);
+  --h2-weight: var(--ml-h2-weight, 650);
+  --h3-weight: var(--ml-h3-weight, 600);
+  --h4-weight: var(--ml-h4-weight, 600);
+  --h5-weight: var(--ml-h5-weight, 600);
+  --h6-weight: var(--ml-h6-weight, 600);
+
+  // Emphasis
+  --bold-color: var(--ml-fg);
+  --italic-color: var(--ml-fg);
+
+  // Links: internal links have no underline; external ones get a faint fading one (see below)
+  --link-color: var(--ml-link-color, var(--ml-accent));
+  --link-color-hover: color-mix(in srgb, var(--link-color), var(--ml-fg) 30%);
+  --link-unresolved-color: color-mix(in srgb, var(--link-color), var(--ml-bg) 45%);
+  --link-external-color: var(--ml-ext-link-color, var(--ml-cyan));
+  --link-external-color-hover: color-mix(in srgb, var(--link-external-color), var(--ml-fg) 30%);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+
+  // Tags: fully rounded pills
+  --tag-color: var(--ml-tag-color, var(--ml-accent));
+  --tag-color-hover: var(--ml-fg);
+  --tag-background: color-mix(in srgb, var(--tag-color) var(--ml-tag-tint, 12%), transparent);
+  --tag-background-hover: color-mix(in srgb, var(--tag-color) calc(var(--ml-tag-tint, 12%) + 10%), transparent);
+  --tag-radius: var(--ml-tag-radius, 999px);
+  --tag-padding-x: 0.7em;
+  --tag-border-width: var(--ml-tag-border, 0px);
+
+  // Lists, rules and checkboxes
+  --hr-color: var(--ml-border);
+  --list-marker-color: var(--ml-bullet-color, var(--ml-fg-muted));
+  --list-marker-color-hover: var(--ml-fg);
+  --list-marker-color-collapsed: var(--ml-accent);
+  --list-spacing: var(--ml-list-spacing, 0.175em);
+  --indentation-guide-width: var(--ml-guide-width, 1px);
+  --indentation-guide-color: var(--ml-guide-color, var(--ml-border));
+  --indentation-guide-color-active: var(--ml-accent);
+  --checkbox-color: var(--ml-checkbox-color, var(--ml-accent));
+  --checkbox-marker-color: var(--ml-bg);
+  --checkbox-radius: 50%;
+
+  // Quotes
+  --blockquote-border-thickness: 0px; // Moonlit draws its own rounded bar, see below
+  --ml-bq: var(--ml-bq-color, var(--ml-accent));
+  --blockquote-border-color: color-mix(in srgb, var(--ml-bq) 55%, transparent);
+  --blockquote-color: var(--ml-bq-text, var(--ml-fg-muted));
+  --blockquote-font-style: var(--ml-bq-font-style, normal);
+  --blockquote-background-color: color-mix(in srgb, var(--ml-bq) var(--ml-bq-tint, 7%), transparent);
+  --ml-quote-radius: var(--ml-bq-radius, 6px);
+
+  // Code: soft rounded blocks, syntax colours from the palette
+  --code-radius: var(--ml-code-radius, 10px);
+  --code-size: var(--ml-code-size, var(--font-smaller));
+  --code-background: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 6%);
+  --code-normal: var(--ml-fg);
+  --code-comment: var(--ml-fg-muted);
+  --code-punctuation: var(--ml-fg-muted);
+  --code-keyword: var(--ml-purple);
+  --code-function: var(--ml-blue);
+  --code-string: var(--ml-green);
+  --code-value: var(--ml-orange);
+  --code-important: var(--ml-yellow);
+  --code-property: var(--ml-cyan);
+  --code-tag: var(--ml-red);
+  --code-operator: var(--ml-pink);
+
+  // Callouts: rounder, no hard outline, just a soft tint
+  --callout-radius: var(--ml-callout-radius, 12px);
+  --callout-border-width: 0px;
+  --callout-border-opacity: 0;
+  --callout-padding: 14px 16px;
+
+  // Tables: faint lines, softly tinted header
+  --table-border-color: color-mix(in srgb, var(--ml-border), transparent 35%);
+  --table-header-background: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 5%);
+  --table-header-background-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 9%);
+
+  // Images
+  --image-radius: var(--ml-image-radius, 10px);
+  --file-line-width: var(--ml-line-width, 700px);
+}
+
+// Gentle transitions, so hovers fade instead of snapping
+.markdown-rendered,
+.markdown-source-view.mod-cm6 {
+  a,
+  .tag,
+  .cm-hashtag,
+  .cm-hmd-internal-link,
+  .cm-link,
+  .cm-url {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  // External links: a faint underline that brightens on hover
+  a.external-link,
+  .cm-link .cm-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // Internal links (and unresolved ones): no underline at all, colour only
+  a.internal-link,
+  a.internal-link.is-unresolved,
+  .cm-hmd-internal-link,
+  .cm-hmd-internal-link .cm-underline {
+    text-decoration: none !important;
+  }
+}
+
+// Horizontal rules fade out at both ends instead of ending abruptly
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--hr-color) 20%, var(--hr-color) 80%, transparent);
+}
+
+// Checkboxes fade between states
+.markdown-rendered input[type='checkbox'],
+.markdown-source-view.mod-cm6 input[type='checkbox'] {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+// Quotes: a rounded block with the bar inset inside it (not stuck to the block's edge).
+
+// Reading view
+.markdown-rendered blockquote {
+  position: relative;
+  padding: 12px 18px 12px 34px;
+  border-radius: var(--ml-quote-radius);
+  background: var(--blockquote-background-color);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--blockquote-border-color);
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Editing view (Live Preview and Source): each quote line draws its slice of the bar
+// (a rounded pill, joined across lines). The first and last lines of a quote get the
+// rounded block corners, extra breathing room and a bar that stops short of the edge.
+// Obsidian gives quote lines a hanging indent that cancels any left padding, so the
+// text-indent is reset as well.
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  position: relative;
+  padding-inline-start: 26px !important;
+  padding-inline-end: 16px !important;
+  text-indent: 0 !important;
+  background-color: var(--blockquote-background-color);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--blockquote-border-color);
+    pointer-events: none;
+  }
+
+  &:not(.HyperMD-quote + .HyperMD-quote) {
+    padding-top: 8px;
+    border-top-left-radius: var(--ml-quote-radius);
+    border-top-right-radius: var(--ml-quote-radius);
+
+    &::before {
+      top: 8px;
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+    }
+  }
+
+  &:not(:has(+ .HyperMD-quote)) {
+    padding-bottom: 8px;
+    border-bottom-left-radius: var(--ml-quote-radius);
+    border-bottom-right-radius: var(--ml-quote-radius);
+
+    &::before {
+      bottom: 8px;
+      border-bottom-left-radius: 999px;
+      border-bottom-right-radius: 999px;
+    }
+  }
+}

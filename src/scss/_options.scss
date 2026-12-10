@@ -1,0 +1,280 @@
+// Style options for note content. Each one is switched in Style Settings (its own section).
+// The colour options (heading, link, tag, quote and callout colours) are read in _content.scss.
+// The default style of each option needs no CSS here: it is what _content.scss already draws.
+
+// ---------------------------------------------------------------------------
+// Headings: Accent bar (default) / Plain / Fade underline
+// ---------------------------------------------------------------------------
+body.ml-h-fade {
+  .markdown-rendered :is(h1, h2),
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) {
+    padding-bottom: 0.3em;
+    background: linear-gradient(90deg, color-mix(in srgb, currentColor 55%, transparent), transparent 85%) bottom / 100% 1px no-repeat;
+  }
+}
+
+body:not(.ml-h-plain):not(.ml-h-fade) {
+  .markdown-rendered :is(h1, h2) {
+    position: relative;
+    padding-inline-start: 16px;
+  }
+
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) {
+    position: relative;
+    padding-inline-start: 16px !important;
+  }
+
+  .markdown-rendered :is(h1, h2)::before,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.18em;
+    bottom: 0.18em;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--h1-color);
+    pointer-events: none;
+  }
+
+  .markdown-rendered h2::before,
+  .markdown-source-view.mod-cm6 .HyperMD-header-2::before {
+    background: var(--h2-color);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tags: Pill (default) / Outline / Plain text / Square
+// ---------------------------------------------------------------------------
+body.ml-tag-outline {
+  --tag-background: transparent;
+  --tag-background-hover: color-mix(in srgb, var(--tag-color) 12%, transparent);
+  --tag-border-width: max(1px, var(--ml-tag-border, 0px));
+  --tag-border-color: color-mix(in srgb, var(--tag-color) 45%, transparent);
+  --tag-border-color-hover: var(--tag-color);
+}
+
+body.ml-tag-plain {
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0px;
+  --tag-padding-x: 0;
+}
+
+body.ml-tag-square {
+  --tag-radius: 6px;
+}
+
+// ---------------------------------------------------------------------------
+// Blockquotes: Card with bar (default) / Classic bar / Soft card
+// ---------------------------------------------------------------------------
+body.ml-bq-bar {
+  --blockquote-border-thickness: 3px;
+  --blockquote-background-color: transparent;
+
+  .markdown-rendered blockquote {
+    padding: 0 0 0 16px;
+    border-radius: 0;
+    background: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+    background-color: transparent;
+    border-radius: 0 !important;
+    padding-block: 0 !important;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+body.ml-bq-soft {
+  .markdown-rendered blockquote {
+    padding-inline-start: 18px;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+    padding-inline-start: 18px !important;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Callouts: Soft tint (default) / Outline / Side bar / Flat
+// plus "Use one colour for all callouts"
+// ---------------------------------------------------------------------------
+// Strength of the callout tint (Style Settings > Callouts). Obsidian's own value is 10.
+.callout {
+  background-color: rgba(var(--callout-color), calc(var(--ml-callout-tint, 10) / 100));
+}
+
+body.ml-callout-outline {
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.55;
+
+  .callout {
+    background-color: transparent;
+  }
+}
+
+body.ml-callout-bar {
+  --callout-radius: 6px;
+
+  .callout {
+    padding-inline-start: 20px;
+    box-shadow: inset 4px 0 0 rgb(var(--callout-color));
+  }
+}
+
+body.ml-callout-flat {
+  --callout-radius: 0px;
+
+  .callout {
+    background-color: transparent;
+    padding-inline: 0;
+  }
+}
+
+body.ml-callout-one .callout,
+body.ml-callout-one .callout[data-callout] {
+  --ml-callout-c: var(--ml-callout-color, var(--ml-accent));
+  background-color: color-mix(in srgb, var(--ml-callout-c) calc(var(--ml-callout-tint, 10) * 1%), transparent);
+  border-color: color-mix(in srgb, var(--ml-callout-c) 55%, transparent);
+
+  .callout-title,
+  .callout-icon {
+    color: var(--ml-callout-c);
+  }
+}
+
+body.ml-callout-one.ml-callout-outline .callout,
+body.ml-callout-one.ml-callout-flat .callout {
+  background-color: transparent;
+}
+
+body.ml-callout-one.ml-callout-bar .callout {
+  box-shadow: inset 4px 0 0 var(--ml-callout-c);
+}
+
+// ---------------------------------------------------------------------------
+// Code blocks: Soft (default) / Outline / Sharp corners
+// ---------------------------------------------------------------------------
+body.ml-code-outline {
+  .markdown-rendered pre,
+  .markdown-source-view.mod-cm6 .cm-preview-code-block pre {
+    background: transparent;
+    border: 1px solid var(--ml-border);
+  }
+}
+
+body.ml-code-sharp {
+  --code-radius: 3px;
+}
+
+// ---------------------------------------------------------------------------
+// Links: underline choices (internal links: none / on hover / always;
+// external links: faint (default) / always / none)
+// ---------------------------------------------------------------------------
+body.ml-ilink-hover {
+  .markdown-rendered a.internal-link:hover,
+  .markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover .cm-underline {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+}
+
+body.ml-ilink-always {
+  .markdown-rendered a.internal-link,
+  .markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline {
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+    text-underline-offset: 3px;
+  }
+}
+
+body.ml-xlink-always {
+  .markdown-rendered a.external-link,
+  .markdown-source-view.mod-cm6 .cm-link .cm-underline {
+    text-decoration-color: currentColor;
+  }
+}
+
+body.ml-xlink-none {
+  .markdown-rendered a.external-link,
+  .markdown-source-view.mod-cm6 .cm-link .cm-underline {
+    text-decoration: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lists and tasks: checkbox shape, finished-task strikethrough
+// ---------------------------------------------------------------------------
+body.ml-cb-rounded {
+  --checkbox-radius: 30%;
+}
+
+body.ml-cb-square {
+  --checkbox-radius: 3px;
+}
+
+body.ml-no-strike {
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-normal);
+}
+
+// ---------------------------------------------------------------------------
+// Blockquotes, callouts and code: font sizes, code line wrap
+// ---------------------------------------------------------------------------
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  font-size: var(--ml-bq-size, 1em);
+}
+
+.callout {
+  font-size: var(--ml-callout-size, 1em);
+}
+
+body.ml-code-nowrap {
+  .markdown-rendered pre,
+  .markdown-rendered pre code,
+  .markdown-source-view.mod-cm6 .cm-preview-code-block pre,
+  .markdown-source-view.mod-cm6 .cm-preview-code-block pre code {
+    white-space: pre;
+    overflow-x: auto;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// File explorer extras
+// ---------------------------------------------------------------------------
+body {
+  --nav-item-size: var(--ml-nav-size, var(--font-ui-small));
+}
+
+body.ml-bold-folders .nav-folder-title-content {
+  font-weight: 600;
+}
+
+body.ml-nav-wrap {
+  --nav-item-white-space: normal;
+}
+
+// Indentation guide lines in the file explorer (hidden by default)
+body.ml-nav-guides {
+  .nav-folder-children,
+  .tree-item-children {
+    border-inline-start-color: var(--ml-border) !important;
+  }
+}

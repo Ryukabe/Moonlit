@@ -1,0 +1,51 @@
+// Maps the Moonlit palette (--ml-*) onto Obsidian's own colour variables.
+// Works for both modes because the palette variables swap per mode.
+
+body.theme-dark,
+body.theme-light {
+  // Backgrounds (main pane and sidebars come from the layout in _layout.scss)
+  --background-primary: var(--ml-main-bg);
+  --background-primary-alt: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 4%);
+  --background-secondary: var(--ml-side-bg);
+  --background-secondary-alt: color-mix(in srgb, var(--ml-side-bg), var(--ml-fg) 4%);
+  --background-modifier-border: var(--ml-border);
+  --background-modifier-border-hover: color-mix(in srgb, var(--ml-border), var(--ml-fg) 18%);
+  --background-modifier-border-focus: var(--ml-fg-muted);
+  --background-modifier-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 7%);
+  --background-modifier-active-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 11%);
+  --background-modifier-form-field: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 5%);
+
+  // Text
+  --text-normal: var(--ml-fg);
+  --text-muted: var(--ml-fg-muted);
+  --text-faint: color-mix(in srgb, var(--ml-fg-muted), var(--ml-bg) 45%);
+  --text-accent: var(--ml-accent);
+  --text-accent-hover: var(--ml-fg);
+  --text-on-accent: var(--ml-bg);
+  --text-selection: color-mix(in srgb, var(--ml-accent) 25%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--ml-yellow) 30%, transparent);
+
+  // Interactive elements (buttons, toggles, active states)
+  --interactive-normal: var(--ml-elevated-bg);
+  --interactive-hover: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 8%);
+  --interactive-accent: var(--ml-accent);
+  --interactive-accent-hover: color-mix(in srgb, var(--ml-accent), var(--ml-fg) 25%);
+
+  // Named colours (callouts, graph, tags, code, etc.)
+  --color-red: var(--ml-red);
+  --color-orange: var(--ml-orange);
+  --color-yellow: var(--ml-yellow);
+  --color-green: var(--ml-green);
+  --color-cyan: var(--ml-cyan);
+  --color-blue: var(--ml-blue);
+  --color-purple: var(--ml-purple);
+  --color-pink: var(--ml-pink);
+  --color-red-rgb: var(--ml-red-rgb);
+  --color-orange-rgb: var(--ml-orange-rgb);
+  --color-yellow-rgb: var(--ml-yellow-rgb);
+  --color-green-rgb: var(--ml-green-rgb);
+  --color-cyan-rgb: var(--ml-cyan-rgb);
+  --color-blue-rgb: var(--ml-blue-rgb);
+  --color-purple-rgb: var(--ml-purple-rgb);
+  --color-pink-rgb: var(--ml-pink-rgb);
+}

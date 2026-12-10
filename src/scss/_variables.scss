@@ -1,5 +1,57 @@
-// All Moonlit variables use the ml- prefix.
-// The colour palette goes here once it is decided.
+// Moonlit colour palettes. All Moonlit variables use the ml- prefix.
+// Dark palette: "Moonlit Night" (placeholder name), based on Kuumo Dark.
+// Light palette: TEMPORARY placeholder until the real light theme is designed.
+// Each colour also gets an -rgb twin (e.g. --ml-red-rgb) for rgba() use.
+
+@use 'sass:color';
+
+$dark: (
+  'bg': #0a0a0a,          // Void Night (main background)
+  'sub-bg': #131417,      // Moonlit Slate (sidebars, panels)
+  'elevated-bg': #1b1d22, // Cloud Shadow (hover, popups, pills)
+  'border': #272a30,      // Horizon Mist
+  'fg': #f4f6f9,          // Cloud Moon
+  'fg-muted': #8a909c,    // Dim Starlight
+  'accent': #e0ddd8,      // Full Moon (warm moonlight)
+  'red': #e06c75,
+  'orange': #e49567,
+  'yellow': #e5c07b,
+  'green': #98c379,
+  'cyan': #56b6c2,
+  'blue': #61afef,
+  'purple': #c678dd,
+  'pink': #e387b1,
+);
+
+$light: (
+  'bg': #f7f6f3,
+  'sub-bg': #eeede9,
+  'elevated-bg': #e4e2dd,
+  'border': #d3d0ca,
+  'fg': #1c1d21,
+  'fg-muted': #5f646e,
+  'accent': #6b665e,
+  'red': #c0414d,
+  'orange': #c46a2c,
+  'yellow': #a97b14,
+  'green': #5b8c3a,
+  'cyan': #2a8590,
+  'blue': #2f7fc4,
+  'purple': #9b4fb5,
+  'pink': #c24f84,
+);
+
+@mixin palette($colors) {
+  @each $name, $value in $colors {
+    --ml-#{$name}: #{$value};
+    --ml-#{$name}-rgb: #{color.channel($value, 'red', $space: rgb)}, #{color.channel($value, 'green', $space: rgb)}, #{color.channel($value, 'blue', $space: rgb)};
+  }
+}
+
 body.theme-dark {
-  // --ml-bg: ;
+  @include palette($dark);
+}
+
+body.theme-light {
+  @include palette($light);
 }

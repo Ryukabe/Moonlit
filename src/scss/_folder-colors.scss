@@ -1,0 +1,70 @@
+// Folder colours: every top-level folder gets the next colour of the Moonlit palette, in
+// order, looping back to the first after eight.
+//   Sub-folders inherit the colour of the top-level folder they live in (default).
+//   "Colour sub-folders separately" (Style Settings) gives each level its own cycle instead:
+//   the folders inside a folder start again from the first colour.
+// Folders are counted among folders only, so files mixed in between never shift the order.
+//
+// Pick how the colour shows with Style Settings > Folders > Folder colours:
+//   Off (default)  - no folder colours
+//   Icon           - the folder icon takes the colour
+//   Icon and name  - the icon and the folder name take the colour
+//   Soft row tint  - the icon takes the colour and the whole row gets a faint tint
+// To change the colours or their order, edit the list below (any --ml-* colour name).
+
+@use 'sass:list';
+
+$ml-folder-colors: blue, cyan, green, yellow, orange, red, pink, purple;
+$ml-count: list.length($ml-folder-colors);
+
+// Hand each folder its colour (and the same colour as r, g, b for tints)
+@for $i from 1 through $ml-count {
+  $name: list.nth($ml-folder-colors, $i);
+
+  .nav-folder:not(.mod-root):nth-child(#{$ml-count}n + #{$i} of .nav-folder) {
+    --ml-folder-color: var(--ml-#{$name});
+    --ml-folder-color-rgb: var(--ml-#{$name}-rgb);
+  }
+}
+
+// Sub-folders (their path contains a "/") take their parent's colour, unless the
+// "Colour sub-folders separately" switch is on.
+body:not(.ml-fcolor-cycle) .nav-folder:has(> .nav-folder-title[data-path*='/']) {
+  --ml-folder-color: inherit;
+  --ml-folder-color-rgb: inherit;
+}
+
+// Icon colour (also used by the Icon and name and the Soft row tint styles)
+body:is(.ml-fcolor-icon, .ml-fcolor-name, .ml-fcolor-tint) {
+  .nav-folder-title {
+    --ml-folder-icon: var(--ml-folder-color, var(--ml-fg-muted));
+
+    &:hover {
+      --ml-folder-icon: color-mix(in srgb, var(--ml-folder-color, var(--ml-fg-muted)), var(--ml-fg) 28%);
+    }
+  }
+
+  // Open folders keep their own colour too (instead of the plain accent colour)
+  .nav-folder:not(.is-collapsed) > .nav-folder-title:not(.is-collapsed) {
+    --ml-folder-icon: var(--ml-folder-color, var(--ml-accent));
+
+    &:hover {
+      --ml-folder-icon: color-mix(in srgb, var(--ml-folder-color, var(--ml-accent)), var(--ml-fg) 28%);
+    }
+  }
+}
+
+// Icon and name
+body.ml-fcolor-name .nav-folder-title .nav-folder-title-content {
+  color: color-mix(in srgb, var(--ml-folder-color, currentColor) 82%, var(--ml-fg));
+  transition: color 0.2s ease;
+}
+
+// Soft row tint
+body.ml-fcolor-tint .nav-folder-title {
+  background-color: color-mix(in srgb, var(--ml-folder-color, transparent) var(--ml-ftint, 9%), transparent);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-folder-color, transparent) calc(var(--ml-ftint, 9%) + 7%), transparent);
+  }
+}

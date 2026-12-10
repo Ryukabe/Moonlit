@@ -3,9 +3,905 @@ name: Moonlit
 id: ml
 settings:
     -
-        id: ml-shortcuts
-        title: Show shortcuts instead of the moon
-        description: Replaces the glowing moon on the empty view with Obsidian's normal shortcuts (New note, Go to file, etc.).
+        id: ml-about
+        title: Moonlit
+        description: A dark theme with a softly glowing moon. Click a section to open it. Everything has a sensible default, so you only need to change what you want.
+        type: info-text
+    -
+        id: ml-sec-layout
+        title: Layout and borders
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-layout
+        title: Layout (dark mode)
+        description: Choose how the sidebar and the note area are coloured.
+        type: class-select
+        allowEmpty: false
+        default: ml-layout-black
+        options:
+            -
+                label: One colour (black)
+                value: ml-layout-black
+            -
+                label: Deep sidebar (lighter note area)
+                value: ml-layout-deep
+            -
+                label: One colour (slate)
+                value: ml-layout-slate
+    -
+        id: ml-show-borders
+        title: Show borders
+        description: Show the thin divider lines between the sidebar, tabs and note area.
         type: class-toggle
         default: false
+    -
+        id: ml-sec-icons
+        title: Icons
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-folder-icons
+        title: Icon style
+        description: The style of the folder icons and of all the other icons. Changing it changes every icon together, so the theme stays consistent.
+        type: class-select
+        allowEmpty: false
+        default: ml-folder-duotone
+        options:
+            -
+                label: Duotone
+                value: ml-folder-duotone
+            -
+                label: Outline
+                value: ml-folder-outline
+            -
+                label: Filled
+                value: ml-folder-filled
+            -
+                label: Arrows (Obsidian default)
+                value: ml-folder-arrows
+    -
+        id: ml-icon-tint
+        title: Icon tint strength
+        description: How strong the soft tint inside duotone icons is.
+        type: variable-number-slider
+        default: 20
+        min: 0
+        max: 60
+        step: 5
+        format: '%'
+    -
+        id: ml-sec-sidebars
+        title: Sidebars
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-left-tabs
+        title: Left sidebar tabs
+        description: How the tabs at the top of the left sidebar look (Files, Search, Bookmarks).
+        type: class-select
+        allowEmpty: false
+        default: ml-ltabs-vertical
+        options:
+            -
+                label: Vertical list
+                value: ml-ltabs-vertical
+            -
+                label: Icons
+                value: ml-ltabs-icons
+            -
+                label: Names
+                value: ml-ltabs-names
+            -
+                label: Icons and names
+                value: ml-ltabs-both
+    -
+        id: ml-right-tabs
+        title: Right sidebar tabs
+        description: How the tabs at the top of the right sidebar look (Backlinks, Outline, Tags).
+        type: class-select
+        allowEmpty: false
+        default: ml-rtabs-icons
+        options:
+            -
+                label: Icons
+                value: ml-rtabs-icons
+            -
+                label: Names
+                value: ml-rtabs-names
+            -
+                label: Icons and names
+                value: ml-rtabs-both
+            -
+                label: Vertical list
+                value: ml-rtabs-vertical
+    -
+        id: ml-sec-explorer
+        title: File explorer
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-sel-style
+        title: Selected item
+        description: How the open note is marked. Subtle is a soft tint, Accent is a strong solid card, Dot is a small glowing dot on the left.
+        type: class-select
+        allowEmpty: false
+        default: ml-sel-subtle
+        options:
+            -
+                label: Subtle
+                value: ml-sel-subtle
+            -
+                label: Accent (strong)
+                value: ml-sel-accent
+            -
+                label: Dot on the left
+                value: ml-sel-dot
+    -
+        id: ml-sel-match
+        title: Match selected item colour to folder colour
+        description: The selected item takes the colour of the folder it is in, in any selected style. Notes outside any folder keep the accent colour.
+        type: class-toggle
+        default: false
+    -
+        id: ml-sel-tint
+        title: Selected item tint
+        description: How strong the tint behind the open note is (Subtle style).
+        type: variable-number-slider
+        default: 12
+        min: 4
+        max: 40
+        step: 2
+        format: '%'
+    -
+        id: ml-nav-radius
+        title: Row corner radius
+        description: How round the corners of file and folder rows are.
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: ml-file-menu
+        title: Show file menu buttons
+        description: The new note, new folder, sort and collapse buttons at the top of the file explorer. They are hidden by default.
+        type: class-toggle
+        default: false
+    -
+        id: ml-nav-size
+        title: Item name size
+        description: The text size of file and folder names. Any CSS size, for example 13px.
+        type: variable-text
+        default: var(--font-ui-small)
+    -
+        id: ml-bold-folders
+        title: Bold folder names
+        description: Makes folder names bold.
+        type: class-toggle
+        default: false
+    -
+        id: ml-nav-wrap
+        title: Show full item names
+        description: Long names wrap onto more lines instead of being cut off with dots.
+        type: class-toggle
+        default: false
+    -
+        id: ml-nav-guides
+        title: Show indentation guides
+        description: Shows the thin vertical line beside the items inside a folder.
+        type: class-toggle
+        default: false
+    -
+        id: ml-sec-folders
+        title: Folders
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-folder-colors
+        title: Folder colours
+        description: Gives every folder a colour from the Moonlit palette, in order, looping back after eight. Sub-folders take the colour of the folder they are in. Choose how the colour shows, or leave it off.
+        type: class-select
+        allowEmpty: false
+        default: ml-fcolor-off
+        options:
+            -
+                label: Off
+                value: ml-fcolor-off
+            -
+                label: Icon
+                value: ml-fcolor-icon
+            -
+                label: Icon and name
+                value: ml-fcolor-name
+            -
+                label: Soft row tint
+                value: ml-fcolor-tint
+    -
+        id: ml-fcolor-cycle
+        title: Colour sub-folders separately
+        description: Gives the folders inside a folder their own cycle of colours (starting again from the first colour), instead of using the colour of their parent folder.
+        type: class-toggle
+        default: false
+    -
+        id: ml-ftint
+        title: Folder row tint strength
+        description: How strong the tint behind a folder row is (Soft row tint style).
+        type: variable-number-slider
+        default: 9
+        min: 2
+        max: 30
+        step: 1
+        format: '%'
+    -
+        id: ml-sec-vault
+        title: Vault bar
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-vault-name-always
+        title: Always show vault name and buttons
+        description: The vault icon always stays visible. By default the vault name and the help and settings buttons are hidden until you hover over the icon. Switch this on to always show them.
+        type: class-toggle
+        default: false
+    -
+        id: ml-hide-help-button
+        title: Hide help button
+        description: Hides the help button at the bottom of the sidebar for good, even when you hover. On by default.
+        type: class-toggle
+        default: true
+    -
+        id: ml-hide-settings-button
+        title: Hide settings button
+        description: Hides the settings button at the bottom of the sidebar for good, even when you hover. Settings can still be opened with Ctrl+, (Cmd+, on Mac).
+        type: class-toggle
+        default: false
+    -
+        id: ml-sec-empty
+        title: Empty view
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-shortcuts
+        title: Show shortcuts instead of the moon
+        description: Replaces the glowing moon on the empty view with the normal Obsidian shortcuts (New note, Go to file, etc.).
+        type: class-toggle
+        default: false
+    -
+        id: ml-moon-px
+        title: Moon size
+        description: The width of the moon on the empty view.
+        type: variable-number-slider
+        default: 160
+        min: 100
+        max: 260
+        step: 10
+        format: px
+    -
+        id: ml-moon-ypos
+        title: Moon vertical position
+        description: Where the moon sits in the pane. 50 is the middle.
+        type: variable-number-slider
+        default: 48
+        min: 30
+        max: 70
+        step: 1
+        format: '%'
+    -
+        id: ml-moon-glow
+        title: Moon glow strength
+        description: How bright the glow around the moon is. 100 is normal, 0 turns the glow off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -
+        id: ml-sec-headings
+        title: Headings
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-heading-style
+        title: Heading style
+        description: Accent bar adds a small rounded bar on the left of heading 1 and 2, Fade underline adds a soft line that fades out under them, Plain is just the text.
+        type: class-select
+        allowEmpty: false
+        default: ml-h-bar
+        options:
+            -
+                label: Accent bar
+                value: ml-h-bar
+            -
+                label: Plain
+                value: ml-h-plain
+            -
+                label: Fade underline
+                value: ml-h-fade
+    -
+        id: ml-sec-h1
+        title: Heading 1
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h1-color
+        title: H1 colour
+        description: The colour of heading 1.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-h1-size
+        title: H1 size
+        description: The size of heading 1. Any CSS size, for example 2em.
+        type: variable-text
+        default: 2em
+    -
+        id: ml-h1-weight
+        title: H1 weight
+        description: How bold heading 1 is.
+        type: variable-number-slider
+        default: 650
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h2
+        title: Heading 2
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h2-color
+        title: H2 colour
+        description: The colour of heading 2.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-h2-size
+        title: H2 size
+        description: The size of heading 2. Any CSS size, for example 1.6em.
+        type: variable-text
+        default: 1.6em
+    -
+        id: ml-h2-weight
+        title: H2 weight
+        description: How bold heading 2 is.
+        type: variable-number-slider
+        default: 650
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h3
+        title: Heading 3
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h3-color
+        title: H3 colour
+        description: The colour of heading 3.
+        type: variable-themed-color
+        format: hex
+        default-light: '#1c1d21'
+        default-dark: '#f4f6f9'
+    -
+        id: ml-h3-size
+        title: H3 size
+        description: The size of heading 3. Any CSS size, for example 1.37em.
+        type: variable-text
+        default: 1.37em
+    -
+        id: ml-h3-weight
+        title: H3 weight
+        description: How bold heading 3 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h4
+        title: Heading 4
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h4-color
+        title: H4 colour
+        description: The colour of heading 4.
+        type: variable-themed-color
+        format: hex
+        default-light: '#1c1d21'
+        default-dark: '#f4f6f9'
+    -
+        id: ml-h4-size
+        title: H4 size
+        description: The size of heading 4. Any CSS size, for example 1.25em.
+        type: variable-text
+        default: 1.25em
+    -
+        id: ml-h4-weight
+        title: H4 weight
+        description: How bold heading 4 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h5
+        title: Heading 5
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h5-color
+        title: H5 colour
+        description: The colour of heading 5.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-h5-size
+        title: H5 size
+        description: The size of heading 5. Any CSS size, for example 1.12em.
+        type: variable-text
+        default: 1.12em
+    -
+        id: ml-h5-weight
+        title: H5 weight
+        description: How bold heading 5 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h6
+        title: Heading 6
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h6-color
+        title: H6 colour
+        description: The colour of heading 6.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-h6-size
+        title: H6 size
+        description: The size of heading 6. Any CSS size, for example 1.12em.
+        type: variable-text
+        default: 1.12em
+    -
+        id: ml-h6-weight
+        title: H6 weight
+        description: How bold heading 6 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-links
+        title: Links
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-link-color
+        title: Internal link colour
+        description: The colour of links to other notes.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-ilink-style
+        title: Internal link underline
+        description: Whether links to other notes are underlined.
+        type: class-select
+        allowEmpty: false
+        default: ml-ilink-none
+        options:
+            -
+                label: None
+                value: ml-ilink-none
+            -
+                label: On hover
+                value: ml-ilink-hover
+            -
+                label: Always
+                value: ml-ilink-always
+    -
+        id: ml-ext-link-color
+        title: External link colour
+        description: The colour of links to websites.
+        type: variable-themed-color
+        format: hex
+        default-light: '#2a8590'
+        default-dark: '#56b6c2'
+    -
+        id: ml-xlink-style
+        title: External link underline
+        description: Whether links to websites are underlined.
+        type: class-select
+        allowEmpty: false
+        default: ml-xlink-faint
+        options:
+            -
+                label: Faint
+                value: ml-xlink-faint
+            -
+                label: Always
+                value: ml-xlink-always
+            -
+                label: None
+                value: ml-xlink-none
+    -
+        id: ml-sec-tags
+        title: Tags
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-tag-style
+        title: Tag style
+        description: The shape of #tags.
+        type: class-select
+        allowEmpty: false
+        default: ml-tag-pill
+        options:
+            -
+                label: Pill
+                value: ml-tag-pill
+            -
+                label: Outline
+                value: ml-tag-outline
+            -
+                label: Plain text
+                value: ml-tag-plain
+            -
+                label: Square
+                value: ml-tag-square
+    -
+        id: ml-tag-color
+        title: Tag colour
+        description: The colour of #tags.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-tag-border
+        title: Tag border thickness
+        description: A line around tags. The Outline style always has at least 1px.
+        type: variable-number-slider
+        default: 0
+        min: 0
+        max: 3
+        step: 1
+        format: px
+    -
+        id: ml-tag-radius
+        title: Tag corner radius
+        description: How round tags are. 16 gives full pills.
+        type: variable-number-slider
+        default: 16
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: ml-tag-tint
+        title: Tag background tint
+        description: How strong the tint behind a tag is.
+        type: variable-number-slider
+        default: 12
+        min: 0
+        max: 40
+        step: 2
+        format: '%'
+    -
+        id: ml-sec-lists
+        title: Lists and tasks
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-bullet-color
+        title: List bullet colour
+        description: The colour of bullets and numbers.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-list-spacing
+        title: List spacing
+        description: The space between list items. Any CSS size, for example 0.175em.
+        type: variable-text
+        default: 0.175em
+    -
+        id: ml-checkbox-color
+        title: Checkbox colour
+        description: The colour of ticked checkboxes.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-checkbox-shape
+        title: Checkbox shape
+        description: The shape of task checkboxes.
+        type: class-select
+        allowEmpty: false
+        default: ml-cb-circle
+        options:
+            -
+                label: Circle
+                value: ml-cb-circle
+            -
+                label: Rounded
+                value: ml-cb-rounded
+            -
+                label: Square
+                value: ml-cb-square
+    -
+        id: ml-no-strike
+        title: Disable checkbox strikethrough
+        description: Finished tasks are not crossed out.
+        type: class-toggle
+        default: false
+    -
+        id: ml-guide-width
+        title: Indentation guide thickness
+        description: The vertical lines beside nested lists in notes. Set 0 to hide them.
+        type: variable-number-slider
+        default: 1
+        min: 0
+        max: 3
+        step: 1
+        format: px
+    -
+        id: ml-guide-color
+        title: Indentation guide colour
+        description: The colour of those lines.
+        type: variable-themed-color
+        format: hex
+        default-light: '#d3d0ca'
+        default-dark: '#272a30'
+    -
+        id: ml-sec-quotes
+        title: Blockquotes
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-bq-style
+        title: Blockquote style
+        description: Card with bar is a rounded card with a bar inside it, Classic bar is a plain bar on the left, Soft card is the card without a bar.
+        type: class-select
+        allowEmpty: false
+        default: ml-bq-card
+        options:
+            -
+                label: Card with bar
+                value: ml-bq-card
+            -
+                label: Classic bar
+                value: ml-bq-bar
+            -
+                label: Soft card
+                value: ml-bq-soft
+    -
+        id: ml-bq-color
+        title: Blockquote colour
+        description: The colour of the bar and the card.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-bq-text
+        title: Blockquote text colour
+        description: The colour of the quoted text.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-bq-font-style
+        title: Blockquote font style
+        description: variable-select
+        type: Normal or italic quoted text.
+        default: normal
+        options:
+            -
+                label: Normal
+                value: normal
+            -
+                label: Italic
+                value: italic
+    -
+        id: ml-bq-size
+        title: Blockquote font size
+        description: The size of quoted text. Any CSS size, for example 1em.
+        type: variable-text
+        default: 1em
+    -
+        id: ml-bq-radius
+        title: Blockquote corner radius
+        description: How round the blockquote card is.
+        type: variable-number-slider
+        default: 6
+        min: 0
+        max: 20
+        step: 1
+        format: px
+    -
+        id: ml-bq-tint
+        title: Blockquote tint
+        description: How strong the tint of the blockquote card is.
+        type: variable-number-slider
+        default: 7
+        min: 0
+        max: 30
+        step: 1
+        format: '%'
+    -
+        id: ml-sec-callouts
+        title: Callouts
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-callout-style
+        title: Callout style
+        description: Soft tint, Outline, Side bar or Flat (no box).
+        type: class-select
+        allowEmpty: false
+        default: ml-callout-soft
+        options:
+            -
+                label: Soft tint
+                value: ml-callout-soft
+            -
+                label: Outline
+                value: ml-callout-outline
+            -
+                label: Side bar
+                value: ml-callout-bar
+            -
+                label: Flat
+                value: ml-callout-flat
+    -
+        id: ml-callout-one
+        title: Use one colour for all callouts
+        description: Every callout uses the colour chosen below instead of its own colour (note, warning, tip and so on).
+        type: class-toggle
+        default: false
+    -
+        id: ml-callout-color
+        title: Callout colour
+        description: The single colour used when Use one colour for all callouts is on.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-callout-size
+        title: Callout font size
+        description: The size of callout text. Any CSS size, for example 1em.
+        type: variable-text
+        default: 1em
+    -
+        id: ml-callout-radius
+        title: Callout corner radius
+        description: How round callouts are.
+        type: variable-number-slider
+        default: 12
+        min: 0
+        max: 24
+        step: 1
+        format: px
+    -
+        id: ml-callout-tint
+        title: Callout tint strength
+        description: How strong the tint behind a callout is, in percent.
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 40
+        step: 1
+    -
+        id: ml-sec-code
+        title: Code blocks
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-code-style
+        title: Code block style
+        description: Soft is a rounded tinted block, Outline is a thin line with no tint, Sharp has square corners.
+        type: class-select
+        allowEmpty: false
+        default: ml-code-soft
+        options:
+            -
+                label: Soft
+                value: ml-code-soft
+            -
+                label: Outline
+                value: ml-code-outline
+            -
+                label: Sharp corners
+                value: ml-code-sharp
+    -
+        id: ml-code-size
+        title: Code font size
+        description: The size of code text. Any CSS size, for example 0.875em.
+        type: variable-text
+        default: var(--font-smaller)
+    -
+        id: ml-code-nowrap
+        title: Disable code line wrap
+        description: Long lines of code scroll sideways instead of wrapping.
+        type: class-toggle
+        default: false
+    -
+        id: ml-code-radius
+        title: Code block corner radius
+        description: How round code blocks are.
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 20
+        step: 1
+        format: px
+    -
+        id: ml-sec-notes
+        title: Notes and images
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-line-width
+        title: Readable line width
+        description: The widest the note text gets when readable line length is on. Obsidian's own value is 700.
+        type: variable-number-slider
+        default: 700
+        min: 500
+        max: 1200
+        step: 20
+        format: px
+    -
+        id: ml-image-radius
+        title: Image corner radius
+        description: How round the corners of images are.
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 24
+        step: 1
+        format: px
 */

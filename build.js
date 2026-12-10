@@ -31,7 +31,18 @@ function build() {
     `   MIT License. https://github.com/Ryukabe/Moonlit */\n`;
   const settings = fs.existsSync(settingsFile) ? fs.readFileSync(settingsFile, 'utf8').trim() + '\n' : '';
 
-  const compiled = (style) => sass.compile(entry, { style, loadPaths: [path.join(srcDir, 'scss')] }).css;
+  const compiled = (style) => inlineAssets(sass.compile(entry, { style, loadPaths: [path.join(srcDir, 'scss')] }).css);
+
+  // Inline src/assets/moon.svg wherever the stylesheet says url('ML_MOON_SVG').
+  const moonSvg = fs.readFileSync(path.join(srcDir, 'assets', 'moon.svg'), 'utf8').replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+  const moonUri = 'data:image/svg+xml,' + encodeURIComponent(moonSvg).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':');
+  const toUri = (svg) => 'data:image/svg+xml,' + encodeURIComponent(svg.replace(/\s+/g, ' ').replace(/> </g, '><').trim()).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':');
+  const inlineAssets = (css) =>
+    css
+      .replace(/url\((['"]?)ML_MOON_SVG\1\)/g, () => `url("${moonUri}")`)
+      // url('ML_ASSET:icons/name') inlines src/assets/icons/name.svg
+      .replace(/url\((['"]?)ML_ASSET:([^'")]+)\1\)/g, (_, _q, name) =>
+        `url("${toUri(fs.readFileSync(path.join(srcDir, 'assets', name + '.svg'), 'utf8'))}")`);
 
   // The Style Settings block is added verbatim (Sass would strip it from minified output).
   fs.writeFileSync(path.join(root, 'theme.css'), banner + settings + compiled('compressed') + '\n');

@@ -1,2 +1,12 @@
 // Moonlit - entry point. Partials are added here as we build the theme.
 @use 'variables';
+@use 'colors';
+@use 'layout';
+@use 'content';
+@use 'options';
+@use 'sidebar';
+@use 'folder-colors';
+@use 'vault';
+@use 'icons';
+@use 'moon';
+@use 'settings-ui';

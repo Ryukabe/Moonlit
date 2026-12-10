@@ -1,0 +1,436 @@
+// How Obsidian's controls look, and how the Style Settings page looks:
+//   - Toggles: a small clean pill; the moonlight accent colour when on
+//   - Dropdowns: one chevron that turns upside down while open, and a rounded list that
+//     fades in (where the app supports customizable dropdowns)
+//   - Text boxes and sliders: soft rounded controls, a tinted slider
+//   - Style Settings page: flat, evenly spaced rows (no cards), quiet descriptions,
+//     round colour swatches, sections that step in as they nest
+// These apply everywhere in Obsidian's settings, so the whole settings window matches.
+
+// A chevron drawn as an image (used for the arrow and, as a mask, for the animated arrow)
+@function ml-chevron($hex, $up: false) {
+  $d: 'M6 9l6 6 6-6';
+
+  @if $up {
+    $d: 'M6 15l6-6 6 6';
+  }
+
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23#{$hex}' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='#{$d}'/%3E%3C/svg%3E");
+}
+
+// ---- Toggles --------------------------------------------------------------
+// Only the toggle's size variables and colours are set; Obsidian does the sliding itself,
+// so the thumb always stays inside the track. Size: 34 x 18, with a 14px thumb.
+body.theme-dark,
+body.theme-light {
+  --toggle-width: 34px;
+  --toggle-border-width: 2px;
+  --toggle-radius: 999px;
+  --toggle-thumb-height: 14px;
+  --toggle-thumb-width: 14px;
+  --toggle-thumb-radius: 999px;
+  --toggle-thumb-color: var(--ml-fg-muted);
+  --toggle-s-width: 34px;
+  --toggle-s-border-width: 2px;
+  --toggle-s-thumb-height: 14px;
+  --toggle-s-thumb-width: 14px;
+}
+
+.checkbox-container {
+  background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 8%);
+  // Track colour and thumb slide share one duration and curve (they used to differ, which
+  // made the toggle feel laggy). The thumb's slide is listed here because setting a
+  // transition replaces Obsidian's own.
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
+  }
+
+  &::after {
+    background-color: var(--ml-fg-muted);
+    transition:
+      transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.18s ease;
+  }
+
+  &.is-enabled {
+    background-color: var(--ml-accent);
+
+    &::after {
+      background-color: var(--ml-bg);
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-accent), var(--ml-fg) 15%);
+    }
+  }
+}
+
+// ---- Dropdowns -------------------------------------------------------------------------
+@supports not (appearance: base-select) {
+  // 1) Older engines: a plain chevron-down arrow, flipped to chevron-up while the list is open.
+  body select.dropdown,
+  body .dropdown {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 32px !important;
+    background-repeat: no-repeat !important;
+    background-position: right 11px center !important;
+    background-size: 12px !important;
+  }
+
+  body select.dropdown:not(:open),
+  body .dropdown:not(:open) {
+    background-image: ml-chevron('8a909c') !important;
+  }
+
+  body select.dropdown:open,
+  body .dropdown:open {
+    background-image: ml-chevron('8a909c', true) !important;
+  }
+
+  body.theme-light {
+    select.dropdown:not(:open),
+    .dropdown:not(:open) {
+      background-image: ml-chevron('5f646e') !important;
+    }
+
+    select.dropdown:open,
+    .dropdown:open {
+      background-image: ml-chevron('5f646e', true) !important;
+    }
+  }
+}
+
+// 2) Newer engines (customizable dropdowns): a rounded, animated list, and one chevron that
+//    turns smoothly upside down while the list is open.
+@supports (appearance: base-select) {
+  body select.dropdown {
+    appearance: base-select;
+    background-image: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 30px;
+    min-inline-size: 112px;
+    padding: 0 10px 0 12px !important;
+    line-height: 1;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  select.dropdown::picker-icon {
+    content: '';
+    flex: none;
+    display: block;
+    width: 12px;
+    height: 12px;
+    background-color: var(--ml-fg-muted);
+    -webkit-mask: ml-chevron('000') center / contain no-repeat;
+    mask: ml-chevron('000') center / contain no-repeat;
+    transition: rotate 0.25s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  select.dropdown:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.dropdown::picker(select) {
+    appearance: base-select;
+    position-area: block-end span-inline-end;
+    position-try-order: normal;
+    position-try-fallbacks: flip-block;
+    min-inline-size: anchor-size(inline);
+    box-sizing: border-box;
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--ml-border) 80%, transparent);
+    border-radius: 12px;
+    background-color: var(--ml-elevated-bg);
+    color: var(--ml-fg);
+    box-shadow: 0 10px 28px color-mix(in srgb, #000 45%, transparent);
+    // Opening and closing animation: a gentle fade, drop and grow
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transition:
+      opacity 0.22s ease,
+      transform 0.26s cubic-bezier(0.2, 0.9, 0.25, 1),
+      overlay 0.26s allow-discrete,
+      display 0.26s allow-discrete;
+  }
+
+  select.dropdown::picker(select):popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    select.dropdown::picker(select):popover-open {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+  }
+
+  // The rows slide in one after another
+  @keyframes ml-dd-item {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  select.dropdown:open option {
+    animation: ml-dd-item 0.28s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+
+  @for $i from 1 through 10 {
+    select.dropdown:open option:nth-child(#{$i}) {
+      animation-delay: calc(#{$i - 1} * 28ms);
+    }
+  }
+
+  select.dropdown option {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent !important;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ml-fg);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in srgb, var(--ml-accent) 10%, transparent) !important;
+    }
+
+    &:checked {
+      background-color: color-mix(in srgb, var(--ml-accent) 14%, transparent) !important;
+      color: var(--ml-accent);
+    }
+
+    &::checkmark {
+      display: none;
+    }
+  }
+}
+
+// ---- Text boxes and dropdown surfaces (inside settings and other dialogs only) -------------
+.modal-container {
+  select.dropdown,
+  .dropdown,
+  input[type='text'],
+  input[type='number'],
+  input[type='search'] {
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 4%);
+    box-shadow: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 9%);
+    }
+
+    &:focus,
+    &:focus-visible {
+      border-color: color-mix(in srgb, var(--ml-accent) 45%, transparent);
+      box-shadow: none;
+    }
+  }
+}
+
+// ---- Sliders: a thick bar that fills with the accent colour up to a thin marker. No outline,
+// no tick dots. (The fill is the marker's own shadow, clipped by the bar.)
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 10px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 10%);
+    overflow: hidden;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4px;
+    height: 10px;
+    margin-top: 0 !important;
+    border: 0;
+    border-radius: 2px;
+    background: var(--ml-bg);
+    box-shadow: -400px 0 0 400px var(--ml-accent);
+  }
+
+  &:hover::-webkit-slider-runnable-track {
+    background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
+  }
+}
+
+// ---- Style Settings page -----------------------------------------------------
+// One spacing system: every row is 10px above and below, headings are 8px, controls sit
+// 10px apart. (The extra "!important"s are there because the page adds its own spacing.)
+.style-settings-container {
+  // Flat rows instead of cards
+  .setting-item,
+  .setting-group,
+  .setting-items {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .setting-item {
+    gap: 16px;
+    align-items: center;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 6px !important;
+  }
+
+  .setting-item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .setting-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ml-fg);
+  }
+
+  .setting-item-description {
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ml-fg-muted);
+  }
+
+  .setting-item-control {
+    flex: none;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  // Section headings: bolder, same compact height every time
+  .setting-item-heading {
+    padding: 8px 6px !important;
+
+    .setting-item-name {
+      font-size: 14px;
+      letter-spacing: 0.01em;
+    }
+  }
+
+  // Sub-sections step in
+  .setting-item-heading[data-level='2'],
+  .style-settings-heading[data-level='2'] {
+    padding-inline-start: 22px !important;
+
+    .setting-item-name {
+      font-size: 13px;
+    }
+  }
+
+  .setting-item-heading[data-level='3'],
+  .style-settings-heading[data-level='3'] {
+    padding-inline-start: 38px !important;
+  }
+
+  // Small icon buttons (reset, download): one 28px square, icon exactly centred, quiet until hovered
+  .setting-item-control button:not(.pcr-button),
+  .setting-item-control .clickable-icon,
+  .setting-item .clickable-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0.6;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      opacity: 1;
+      background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+    }
+  }
+
+  // Colour pickers: a light and a dark colour stacked, each swatch and its reset button on
+  // one line; swatches are small round dots with a thin ring (no checkerboard)
+  .themed-color-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  .pcr-button {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--ml-fg) 18%, transparent);
+    background: transparent;
+    overflow: hidden;
+
+    &::before {
+      display: none;
+    }
+
+    &::after {
+      border-radius: 50%;
+    }
+  }
+}

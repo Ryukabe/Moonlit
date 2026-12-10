@@ -1,0 +1,119 @@
+// Vault button and the buttons at the bottom of the sidebar.
+//   - By default only the vault icon shows. Hovering the bottom bar (the vault icon, the
+//     help button or the settings button) fades in the vault name and the help and settings
+//     buttons. "Always show vault name and buttons" turns this off.
+//   - "Hide help button" and "Hide settings button" remove each button completely; a hidden
+//     button never comes back on hover.
+//   - The vault icon is a rounded crescent moon that follows the Icon style (duotone,
+//     outline, filled). The shapes are in src/assets/icons/*-vault.svg.
+
+body {
+  --ml-vault-icon: url('ML_ASSET:icons/outline-vault');
+  --ml-vault-tint: url('ML_ASSET:icons/tint-vault');
+  --ml-vault-icon-size: 20px;
+  --ml-vault-gap: 10px;
+}
+
+body.ml-folder-filled {
+  --ml-vault-icon: url('ML_ASSET:icons/filled-vault');
+}
+
+// The vault icon
+.workspace-drawer-vault-switcher-icon {
+  position: relative;
+  flex: none;
+  width: var(--ml-vault-icon-size);
+  height: var(--ml-vault-icon-size);
+  color: var(--ml-fg-muted);
+  transition: color 0.2s ease;
+
+  svg {
+    opacity: 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--ml-vault-icon) center / contain no-repeat;
+    mask: var(--ml-vault-icon) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  // Soft tint layer (duotone, the default style)
+  &::after {
+    opacity: calc(var(--ml-icon-tint, 20%) + 8%);
+    -webkit-mask-image: var(--ml-vault-tint);
+    mask-image: var(--ml-vault-tint);
+  }
+}
+
+.workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+.workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon {
+  color: var(--ml-fg);
+}
+
+body.ml-folder-outline .workspace-drawer-vault-switcher-icon::after,
+body.ml-folder-filled .workspace-drawer-vault-switcher-icon::after {
+  display: none;
+}
+
+// Plain Obsidian icon style: bring back Obsidian's own arrows
+body.ml-folder-arrows .workspace-drawer-vault-switcher-icon {
+  color: inherit;
+
+  svg {
+    opacity: 1;
+  }
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+// Space between the icon and the vault name
+.workspace-drawer-vault-name {
+  margin-inline-start: var(--ml-vault-gap);
+}
+
+// Hover reveal (default): the vault name and the help / settings buttons fade in when you
+// hover the bottom bar (the vault icon, the name or the buttons). Nothing moves, so the bar
+// never jumps around. "Always show vault name and buttons" switches this off.
+body:not(.ml-vault-name-always) {
+  .workspace-drawer-vault-name,
+  .workspace-drawer-vault-actions {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  // Reveal when the pointer is anywhere on the bar. The extra selectors make this work
+  // whichever element Obsidian wraps the vault button and the two buttons in.
+  .workspace-drawer-vault-profile:hover,
+  .workspace-drawer-vault-profile:focus-within,
+  .workspace-drawer-vault-profile:has(.has-active-menu) {
+    .workspace-drawer-vault-name,
+    .workspace-drawer-vault-actions {
+      opacity: 1;
+    }
+  }
+
+  .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-name,
+  .workspace-drawer-vault-switcher:hover ~ .workspace-drawer-vault-actions,
+  .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-name,
+  .workspace-drawer-vault-actions:hover,
+  .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-name {
+    opacity: 1;
+  }
+}
+
+// Hide the help or settings button for good, even on hover. (Found by name; if the name is
+// missing, by position: help is the first button and settings the second.)
+body.ml-hide-help-button .workspace-drawer-vault-actions > [aria-label='Help'],
+body.ml-hide-help-button .workspace-drawer-vault-actions > :nth-child(1):not([aria-label]),
+body.ml-hide-settings-button .workspace-drawer-vault-actions > [aria-label='Settings'],
+body.ml-hide-settings-button .workspace-drawer-vault-actions > :nth-child(2):not([aria-label]) {
+  display: none !important;
+}

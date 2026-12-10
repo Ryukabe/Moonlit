@@ -1,0 +1,74 @@
+// Icon style for ALL of Obsidian's icons (ribbon, tabs, toolbars, status bar ...).
+// It follows the same "Icon style" setting as the folder icons, so the whole theme
+// stays consistent:
+//   Duotone (default) - every icon uses the same line weight, and closed shapes get a soft tint
+//   Outline           - the same line weight, no tint
+//   Filled            - closed shapes become solid; details drawn on top are cut out of them
+//   Arrows (Obsidian default) - nothing is changed
+// Only closed shapes (rectangles, circles and paths that end with Z) are tinted, so open
+// lines such as arrows and chevrons stay clean. Obsidian's own icon shapes are used; this
+// changes how they are painted, it does not redraw them.
+// The sidebar toggle buttons are left exactly as Obsidian draws them, so their open/close
+// animation keeps working.
+
+// One line weight for every icon, so Obsidian's icons match the icons Moonlit draws itself
+body:not(.ml-folder-arrows) {
+  --icon-stroke: 1.7px;
+  --icon-xs-stroke-width: 1.7px;
+  --icon-s-stroke-width: 1.7px;
+  --icon-m-stroke-width: 1.7px;
+  --icon-l-stroke-width: 1.7px;
+}
+
+// Icons that are never tinted
+$ml-icon: "svg.svg-icon:not(.sidebar-toggle-button *, .sidebar-left, .sidebar-right, .collapse-icon *)";
+$ml-closed-shapes: ':is(rect, circle, ellipse, polygon, path[d$="z" i])';
+
+// Duotone (default): soft tint
+body:not(.ml-folder-outline):not(.ml-folder-filled):not(.ml-folder-arrows) {
+  #{$ml-icon} #{$ml-closed-shapes} {
+    fill: color-mix(in srgb, currentColor var(--ml-icon-tint, 20%), transparent);
+  }
+}
+
+// Filled: closed shapes become solid. Lines drawn on top of a solid shape are cut out of it
+// (painted in the surface colour, --ml-knockout), so details such as a file's folded corner or
+// a calendar's header line stay readable. Icons made only of open lines stay as outlines.
+body {
+  --ml-knockout: var(--ml-main-bg);
+}
+
+.mod-left-split,
+.mod-right-split,
+.workspace-ribbon {
+  --ml-knockout: var(--ml-side-bg);
+}
+
+body.ml-folder-filled {
+  #{$ml-icon} #{$ml-closed-shapes} {
+    fill: currentColor;
+  }
+
+  // Details drawn after a solid rectangle or closed path are cut out of it
+  #{$ml-icon} :is(rect, path[d$="z" i]) ~ :is(path:not([d$="z" i]), line, polyline) {
+    stroke: var(--ml-knockout) !important;
+  }
+
+  // A circle inside a solid shape (the centre of a gear, for example) becomes a hole
+  #{$ml-icon} :is(rect, path[d$="z" i]) ~ circle {
+    fill: var(--ml-knockout) !important;
+    stroke: var(--ml-knockout) !important;
+  }
+
+  // Question mark inside a solid help circle
+  svg.svg-icon:is(.lucide-help-circle, .lucide-circle-help, .lucide-help) path {
+    stroke: var(--ml-knockout) !important;
+  }
+}
+
+// The settings gear: its centre circle sits inside the tinted gear body, so tinting it too
+// would double up and look like a solid dot. Leave the centre clear so it reads as a hole.
+body:not(.ml-folder-filled) svg.svg-icon.lucide-settings circle,
+body:not(.ml-folder-filled) svg.svg-icon.lucide-cog circle {
+  fill: none !important;
+}

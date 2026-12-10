@@ -1,0 +1,441 @@
+// File explorer and sidebar: rounded folder icons.
+// In the file explorer the icon is drawn in the slot Obsidian already uses for the
+// folder's arrow (the .collapse-icon element), so nested items keep their alignment.
+// The "Files" sidebar tab uses the same folder icon, so the two always match.
+// Pick the style with Style Settings: Duotone (default), Outline, Filled, or the plain
+// Obsidian arrows. The shapes live in src/assets/icons/ and are inlined by build.js.
+
+// Which icon shapes are in use (the style classes below switch them). The default
+// style is Duotone: the outline plus a soft tint.
+body {
+  --ml-icon-closed: url('ML_ASSET:icons/outline-closed');
+  --ml-icon-open: url('ML_ASSET:icons/outline-open');
+  --ml-tint-closed: url('ML_ASSET:icons/tint-closed');
+  --ml-tint-open: url('ML_ASSET:icons/tint-open');
+}
+
+body.ml-folder-filled {
+  --ml-icon-closed: url('ML_ASSET:icons/filled-closed');
+  --ml-icon-open: url('ML_ASSET:icons/filled-open');
+}
+
+// The folder arrow slot. ".nav-folder-collapse-indicator" is the older Obsidian name.
+$ml-arrow-slot: '.nav-folder-title .collapse-icon, .nav-folder-title .nav-folder-collapse-indicator';
+// The icon of the "Files" tab at the top of the sidebar
+$ml-files-tab-icon: ".workspace-tab-header[data-type='file-explorer'] .workspace-tab-header-inner-icon";
+
+.nav-folder-title {
+  --ml-folder-icon: var(--ml-fg-muted);
+
+  &:hover {
+    --ml-folder-icon: var(--ml-fg);
+  }
+}
+
+// Breathing space between a folder's icon and its name. Files get a small matching
+// nudge so file names and folder names still line up.
+body:not(.ml-folder-arrows) {
+  .nav-folder-title .nav-folder-title-content {
+    padding-inline-start: 6px;
+  }
+
+  .nav-file-title .nav-file-title-content {
+    padding-inline-start: 2px;
+  }
+}
+
+#{$ml-arrow-slot},
+#{$ml-files-tab-icon} {
+  position: relative;
+
+  // Hide the original icon, then draw the folder in its place
+  svg {
+    opacity: 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--ml-icon-closed) center / contain no-repeat;
+    mask: var(--ml-icon-closed) center / contain no-repeat;
+    transform: none;
+    pointer-events: none;
+  }
+
+  // The second layer is the soft tint of the duotone style (the default)
+  &::after {
+    opacity: calc(var(--ml-icon-tint, 20%) + 8%);
+    -webkit-mask-image: var(--ml-tint-closed);
+    mask-image: var(--ml-tint-closed);
+  }
+}
+
+#{$ml-arrow-slot} {
+  color: var(--ml-folder-icon);
+  transition: color 0.2s ease;
+}
+
+// The Files tab icon is a little larger than the explorer icons
+#{$ml-files-tab-icon} {
+  &::before,
+  &::after {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// Open folders: no "is-collapsed" class on the folder, its title or its arrow slot
+.nav-folder:not(.is-collapsed) > .nav-folder-title:not(.is-collapsed) {
+  --ml-folder-icon: var(--ml-accent);
+
+  &:hover {
+    --ml-folder-icon: var(--ml-accent);
+  }
+
+  .collapse-icon:not(.is-collapsed),
+  .nav-folder-collapse-indicator:not(.is-collapsed) {
+    &::before,
+    &::after {
+      -webkit-mask-image: var(--ml-icon-open);
+      mask-image: var(--ml-icon-open);
+    }
+  }
+}
+
+// Open folders use the open tint (duotone is the default style)
+.nav-folder:not(.is-collapsed) > .nav-folder-title:not(.is-collapsed) {
+  .collapse-icon:not(.is-collapsed)::after,
+  .nav-folder-collapse-indicator:not(.is-collapsed)::after {
+    -webkit-mask-image: var(--ml-tint-open);
+    mask-image: var(--ml-tint-open);
+  }
+}
+
+// Outline and Filled styles: no tint layer
+body.ml-folder-outline,
+body.ml-folder-filled {
+  .nav-folder-title .collapse-icon::after,
+  .nav-folder-title .nav-folder-collapse-indicator::after,
+  #{$ml-files-tab-icon}::after {
+    display: none;
+  }
+}
+
+// Plain Obsidian arrows and icons: undo everything above
+body.ml-folder-arrows {
+  .nav-folder-title .collapse-icon,
+  .nav-folder-title .nav-folder-collapse-indicator,
+  #{$ml-files-tab-icon} {
+    color: inherit;
+
+    svg {
+      opacity: 1;
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// File and folder rows: soft rounded highlights that fade in and out
+// ---------------------------------------------------------------------------
+body.theme-dark,
+body.theme-light {
+  --nav-item-color: var(--ml-fg-muted);
+  --nav-item-color-hover: var(--ml-fg);
+  --nav-item-color-active: var(--ml-accent);
+  --nav-item-color-selected: var(--ml-fg);
+  --nav-item-background-hover: color-mix(in srgb, var(--ml-side-bg), var(--ml-fg) 6%);
+  --nav-item-background-active: color-mix(in srgb, var(--ml-accent) 12%, transparent);
+  --nav-item-background-selected: color-mix(in srgb, var(--ml-accent) 16%, transparent);
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-color: transparent; // no vertical line under folder icons
+}
+
+// The vertical guide line under a folder's icon is hidden (the width stays, so nested
+// items keep their exact alignment).
+.nav-folder-children,
+.tree-item-children {
+  border-inline-start-color: transparent !important;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  --ml-sel-color: var(--ml-accent);
+  position: relative;
+  border-radius: var(--ml-nav-radius, 8px);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+// "Match selected colour to folder colour": the open note's highlight takes the colour of the
+// folder it is in (files inherit the folder's colour). Notes outside any folder keep the accent.
+body.ml-sel-match {
+  .nav-file-title,
+  .nav-folder-title {
+    --ml-sel-color: var(--ml-folder-color, var(--ml-accent));
+  }
+}
+
+// Selected item styles (Style Settings > Sidebars > Selected item)
+//   Subtle (default) - a soft tint behind the open note
+//   Accent           - a strong solid card in the accent colour
+//   Dot              - no card, just a small glowing dot on the left of the open note
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  background-color: color-mix(in srgb, var(--ml-sel-color) var(--ml-sel-tint, 12%), transparent);
+  color: var(--ml-sel-color);
+  font-weight: 600;
+}
+
+body.ml-sel-accent {
+  .nav-file-title.is-active,
+  .nav-folder-title.is-active {
+    background-color: var(--ml-sel-color);
+    color: var(--ml-bg);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-sel-color), var(--ml-fg) 14%);
+    }
+  }
+}
+
+body.ml-sel-dot {
+  .nav-file-title.is-active,
+  .nav-folder-title.is-active {
+    background-color: transparent;
+  }
+
+  .nav-file-title.is-active::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--ml-sel-color);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--ml-sel-color) 65%, transparent);
+    pointer-events: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sidebar tabs (Files, Search, Bookmarks ...): no boxes behind them. The selected tab
+// is shown by its icon turning the moonlight accent colour; hovering brightens it.
+// ---------------------------------------------------------------------------
+.mod-left-split,
+.mod-right-split {
+  .workspace-tab-header,
+  .workspace-tab-header:hover,
+  .workspace-tab-header.is-active,
+  .workspace-tab-header-inner {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .workspace-tab-header-inner-icon {
+    color: var(--ml-fg-muted);
+    transition: color 0.2s ease;
+  }
+
+  .workspace-tab-header:hover .workspace-tab-header-inner-icon {
+    color: var(--ml-fg);
+  }
+
+  .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+    color: var(--ml-accent);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sidebar tab styles. Each sidebar has its own setting (Style Settings > Sidebars):
+//   Left sidebar tabs  -> body class ml-ltabs-*
+//   Right sidebar tabs -> body class ml-rtabs-*
+//   Icons           - handled above (the default for the right sidebar)
+//   Vertical        - the default for the left sidebar
+//   Names           - text only
+//   Icons and names - icon and text side by side
+//   Vertical        - the tabs stacked in a list, one per row (icon and name)
+// The tab name is Obsidian's own tab title (Obsidian hides it in the sidebar by default).
+// ---------------------------------------------------------------------------
+$ml-tab-title: '.workspace-tab-header-inner-title';
+
+// $side is the sidebar's class, $key is "l" (left) or "r" (right)
+// $default-vertical: this sidebar uses the vertical list when no other style is chosen
+@mixin ml-tab-styles($side, $key, $default-vertical: false) {
+  $names-group: 'body.ml-#{$key}tabs-names #{$side}, body.ml-#{$key}tabs-both #{$side}, body.ml-#{$key}tabs-vertical #{$side}';
+  $vertical: 'body.ml-#{$key}tabs-vertical #{$side}';
+
+  @if $default-vertical {
+    $default: 'body:not(.ml-#{$key}tabs-icons):not(.ml-#{$key}tabs-names):not(.ml-#{$key}tabs-both) #{$side}';
+    $names-group: '#{$names-group}, #{$default}';
+    $vertical: '#{$vertical}, #{$default}';
+  }
+
+  // Names, Icons and names, Vertical: show the tab name
+  #{$names-group} {
+    #{$ml-tab-title} {
+      display: block !important;
+      font-size: var(--font-ui-small);
+      color: var(--ml-fg-muted);
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        font-weight 0.2s ease;
+    }
+
+    .workspace-tab-header-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: auto;
+      padding-inline: 8px;
+    }
+
+    // Narrow sidebar? The tabs wrap onto a second row instead of being cut off.
+    .workspace-tab-header-container {
+      height: auto;
+      min-height: var(--header-height);
+    }
+
+    .workspace-tab-header-container-inner {
+      flex-wrap: wrap;
+      row-gap: 2px;
+      height: auto;
+    }
+
+    .workspace-tab-header:hover #{$ml-tab-title} {
+      color: var(--ml-fg);
+    }
+
+    .workspace-tab-header.is-active #{$ml-tab-title} {
+      color: var(--ml-accent);
+      font-weight: 600;
+    }
+  }
+
+  // Names only: hide the icons
+  body.ml-#{$key}tabs-names #{$side} .workspace-tab-header-inner-icon {
+    display: none;
+  }
+
+  // Vertical: a list, one tab per row. Rows line up with the folder icons below
+  // (same left edge) and the list has an even, compact rhythm.
+  #{$vertical} {
+    .workspace-tab-header-container {
+      height: auto;
+      min-height: 0;
+      padding: 8px 0 4px;
+      position: relative;
+    }
+
+    .workspace-tab-header-container-inner {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 2px;
+      height: auto;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .workspace-tab-header {
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    // Same left edge and same text start as the folder rows below
+    .workspace-tab-header-inner {
+      width: 100%;
+      margin: 0;
+      padding: 5px 7px;
+      gap: 7px;
+    }
+
+    // With the ribbon hidden, Obsidian puts the sidebar toggle button in this header.
+    // Pin it to the right, level with the first row (the opposite side to where it sits in
+    // the ribbon), and keep the first row clear of it.
+    .workspace-tab-header-container .sidebar-toggle-button {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 8px;
+      margin: 0;
+    }
+
+    .workspace-tab-header-container:has(.sidebar-toggle-button) .workspace-tab-header-container-inner {
+      padding-inline-end: 40px;
+    }
+  }
+}
+
+@include ml-tab-styles('.mod-left-split', 'l', true);
+@include ml-tab-styles('.mod-right-split', 'r');
+
+// ---------------------------------------------------------------------------
+// File explorer header: the search bar is always hidden. The row of file menu
+// buttons (new note, new folder, sort, collapse ...) is hidden too, unless
+// "Show file menu buttons" is switched on in Style Settings.
+// ---------------------------------------------------------------------------
+.workspace-leaf-content[data-type='file-explorer'] {
+  .search-input-container,
+  .nav-header [class*='search'] {
+    display: none !important;
+  }
+
+  .nav-header {
+    display: none;
+  }
+}
+
+body.ml-file-menu .workspace-leaf-content[data-type='file-explorer'] .nav-header {
+  display: block;
+  padding: 6px 10px 6px;
+
+  .nav-buttons-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .nav-action-button,
+  .clickable-icon {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--ml-fg-muted);
+    background: transparent;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      color: var(--ml-fg);
+      background: color-mix(in srgb, var(--ml-side-bg), var(--ml-fg) 8%);
+    }
+
+    &.is-active {
+      color: var(--ml-accent);
+      background: color-mix(in srgb, var(--ml-accent) 12%, transparent);
+    }
+  }
+}
