@@ -1,0 +1,60 @@
+:root {
+  --moonlit-black:           #0A0A0A;
+  --moonlit-white:           #F4F6F9;
+
+  --moonlit-50:              #DFE3EA;
+  --moonlit-100:             #C4C9D2;
+  --moonlit-200:             #A7ADB8;
+  --moonlit-300:             #8A909C;
+  --moonlit-400:             #6E7583;
+  --moonlit-500:             #535965;
+  --moonlit-600:             #3B4049;
+  --moonlit-700:             #272A30;
+  --moonlit-800:             #1B1D22;
+  --moonlit-900:             #131417;
+
+  --moonlit-moon-100:        #E0DDD8;
+  --moonlit-moon-200:        #D4D0C8;
+  --moonlit-moon-300:        #C8C4BC;
+  --moonlit-moon-400:        #B8B4AC;
+
+  --moonlit-red-300:         #DC9A9E;
+  --moonlit-red-400:         #C97A7E;
+  --moonlit-red-500:         #A35A5E;
+  --moonlit-red-700:         #4A2729;
+
+  --moonlit-orange-300:      #DEB18E;
+  --moonlit-orange-400:      #CC966E;
+  --moonlit-orange-500:      #A6744F;
+  --moonlit-orange-700:      #4C3321;
+
+  --moonlit-yellow-300:      #DBC89B;
+  --moonlit-yellow-400:      #C9B27C;
+  --moonlit-yellow-500:      #A38D5B;
+  --moonlit-yellow-700:      #4A3F26;
+
+  --moonlit-green-300:       #A4C1A6;
+  --moonlit-green-400:       #86A888;
+  --moonlit-green-500:       #658667;
+  --moonlit-green-700:       #2B3C2C;
+
+  --moonlit-cyan-300:        #95BDC6;
+  --moonlit-cyan-400:        #74A3AD;
+  --moonlit-cyan-500:        #55818A;
+  --moonlit-cyan-700:        #243A3F;
+
+  --moonlit-blue-300:        #A2B9CE;
+  --moonlit-blue-400:        #829EB8;
+  --moonlit-blue-500:        #617D96;
+  --moonlit-blue-700:        #293744;
+
+  --moonlit-purple-300:      #B8A4CB;
+  --moonlit-purple-400:      #9E86B5;
+  --moonlit-purple-500:      #7D6793;
+  --moonlit-purple-700:      #362C40;
+
+  --moonlit-pink-300:        #D2A6B9;
+  --moonlit-pink-400:        #BD879E;
+  --moonlit-pink-500:        #9A677D;
+  --moonlit-pink-700:        #442C37;
+}

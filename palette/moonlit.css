@@ -1,0 +1,32 @@
+:root {
+  --background:              #0A0A0A;
+  --background-secondary:    #131417;
+  --background-elevated:     #1B1D22;
+
+  --border:                  #272A30;
+  --border-strong:           #3B4049;
+
+  --foreground:              #F4F6F9;
+  --foreground-secondary:    #C4C9D2;
+  --foreground-muted:        #8A909C;
+
+  --accent:                  #E0DDD8;
+  --accent-hover:            #EFECE6;
+  --accent-secondary:        #D4D0C8;
+  --accent-muted:            #C8C4BC;
+
+  --hover:                   #1B1D22;
+  --active:                  rgba(224, 221, 216, 0.12);
+  --focus:                   rgba(224, 221, 216, 0.55);
+  --selection:               rgba(224, 221, 216, 0.18);
+  --highlight:               rgba(201, 178, 124, 0.22);
+
+  --error:                   #C97A7E;
+  --warning:                 #CC966E;
+  --caution:                 #C9B27C;
+  --success:                 #86A888;
+  --info:                    #74A3AD;
+  --blue:                    #829EB8;
+  --purple:                  #9E86B5;
+  --pink:                    #BD879E;
+}

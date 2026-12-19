@@ -1,0 +1,32 @@
+# Moonlit for Alacritty (TOML)
+[colors.primary]
+background = "#0A0A0A"
+foreground = "#F4F6F9"
+
+[colors.cursor]
+text = "#0A0A0A"
+cursor = "#E0DDD8"
+
+[colors.selection]
+text = "#F4F6F9"
+background = "#272A30"
+
+[colors.normal]
+black = "#1B1D22"
+red = "#C97A7E"
+green = "#86A888"
+yellow = "#C9B27C"
+blue = "#829EB8"
+magenta = "#9E86B5"
+cyan = "#74A3AD"
+white = "#C4C9D2"
+
+[colors.bright]
+black = "#3B4049"
+red = "#DC9A9E"
+green = "#A4C1A6"
+yellow = "#DBC89B"
+blue = "#A2B9CE"
+magenta = "#B8A4CB"
+cyan = "#95BDC6"
+white = "#F4F6F9"
